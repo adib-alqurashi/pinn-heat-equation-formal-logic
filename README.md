@@ -32,10 +32,10 @@ This repository holds the research poster by Adib Alqurashi et al. for **ICS 253
 
 ## Overview
 
-Can a machine-learning model help decide when equipment is safe to run? My poster answers this in two steps.
+A controller decides whether equipment may run, and its decision depends on a temperature that a model predicts. If the rule behind the decision is wrong, hot equipment can run. Our poster answers this safety question with discrete mathematics, supported by a neural network.
 
-1. I train a **physics-informed neural network (PINN)** to learn how a rod cools, using the heat equation and the known temperatures at the ends and at the start. I compare its predictions with the exact solution.
-2. I use **propositional logic** to check a rule that blocks operation when the temperature is too high or the sensor reports a fault. A worked example shows how a small prediction error can make the rule fail, and how a margin prevents the failure when the error is bounded.
+1. **Supporting part: prediction.** A **physics-informed neural network (PINN)** learns how a rod cools, using the heat equation and the known temperatures at the ends and at the start. Its predictions are compared with the exact solution, which gives the size of the prediction error.
+2. **Core part: verification.** The alarm rule is written in **propositional logic** and checked with **Boolean satisfiability (SAT)**. The check finds a case where a small prediction error lets hot equipment run, and it proves that a guarded rule with a margin is safe when the error is bounded.
 
 ```mermaid
 flowchart LR
@@ -85,7 +85,13 @@ $$\mathcal{L}(\theta) = L_r + 10\,L_i + 10\,L_b$$
 
 ### 2. Logic and satisfiability
 
-A proposition is a statement that is either true or false. Let $C$ be the controller rule and $S$ the safety rule. To test whether $C$ guarantees $S$, the formula $C \land \lnot S$ is checked. If a satisfying assignment exists, the controller can violate the rule. If none exists, the rule holds for all inputs allowed by the model.
+A proposition is a statement that is either true (1) or false (0). The implication $p \rightarrow q$ is false only when $p$ is true and $q$ is false, so it is equivalent to $\lnot p \lor q$. A formula is satisfiable if some assignment of truth values makes it true: for example, $(p \lor q) \land \lnot p$ is satisfiable with $p = 0$ and $q = 1$, while $p \land \lnot p$ is unsatisfiable.
+
+Let $C$ be the controller rule and $S$ the safety rule. Since $\lnot(C \rightarrow S) \equiv C \land \lnot S$,
+
+$$C \text{ guarantees } S \iff C \land \lnot S \text{ is unsatisfiable.}$$
+
+A satisfying assignment is a counterexample that shows how the failure occurs.
 
 ## Results
 
@@ -153,11 +159,11 @@ The bound of 0.05 is an assumption, not a proven property of the network. The la
 
 ## Conclusion
 
-The heat equation helped the network learn how temperature changes over space and time, and the exact solution let me measure the accuracy. The logic check found a case where a small prediction error could let hot equipment run. The guarded alarm works because its cutoff accounts for the largest allowed prediction error. In a future implementation I would check the error bound across the full operating range and test how the controller handles delayed readings and restarts.
+The logic check found a case where a small prediction error lets hot equipment run, and it proved that a guarded alarm removes that case when the error is bounded. The PINN supplied an accurate prediction and its measured error. Future work would prove the error bound over the full operating range and test how the controller handles delayed readings and restarts.
 
 ## Building the Poster
 
-The poster is 56 by 42 inches in landscape orientation. It follows the course rules: 26 to 32 pt body text, 36 to 48 pt section headings, and a 70 to 90 pt title. Its source is in `poster/source/` and requires XeLaTeX with the TeX Gyre Termes and Latin Modern Math fonts, both included in TeX Live.
+The poster is 36 by 48 inches in portrait orientation and follows the ICS 253 poster template. It follows the course rules: 26 to 32 pt body text, 36 to 48 pt section headings, and a 70 to 90 pt title. Its source is in `poster/source/` and requires XeLaTeX with the TeX Gyre Termes and Latin Modern Math fonts, both included in TeX Live.
 
 ```bash
 cd poster/source
