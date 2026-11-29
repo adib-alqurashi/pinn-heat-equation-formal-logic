@@ -20,14 +20,15 @@
 
 ## Course Context
 
-This repository holds my research poster for **ICS 253: Discrete Structures** (Term 261) at King Fahd University of Petroleum and Minerals (KFUPM). The poster is titled *Mathematics Behind AI and Automated Reasoning: Physics-Informed Neural Networks and Formal Logic*. The instructor is Dr. Muhammad Adil Sadiq.
+This repository holds the research poster by Adib Alqurashi et al. for **ICS 253: Discrete Structures** (Term 261) at King Fahd University of Petroleum and Minerals (KFUPM). The poster is titled *Mathematics Behind AI and Automated Reasoning: Physics-Informed Neural Networks and Formal Logic*. The instructor is Dr. Muhammad Adil Sadiq.
 
 ## Team
 
-| Role | Name |
-| --- | --- |
-| Author | Adib Alqurashi |
-| Member 2 | ____________________ |
+| Role | Name | Contribution |
+| --- | --- | --- |
+| Lead author | Adib Alqurashi | Part 1: heat equation and physics-informed neural network (Step 1) |
+| Co-author | ____________________ | Part 2: propositional logic and SAT check (Step 2) |
+| Co-author | ____________________ | Part 2: propositional logic and SAT check (Step 2) |
 
 ## Overview
 
@@ -172,7 +173,7 @@ pinn-heat-equation-formal-logic/
 
 ## Author
 
-**Adib Alqurashi**
+**Adib Alqurashi** et al.
 
 [![GitHub](https://img.shields.io/badge/GitHub-adib--alqurashi-181717?style=flat-square&logo=github)](https://github.com/adib-alqurashi)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Adib%20Alqurashi-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/adib-alqurashi-347527444/)
