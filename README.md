@@ -106,7 +106,7 @@ The solid curves show the exact temperature and the circles show the PINN predic
 </tr>
 </table>
 
-In Figure 5 the legend multiplies the gap by 1,000, so a color value of 3 represents an error of 0.003 in normalized temperature. The relative error on the grid was about 0.18%, and the largest error found was 0.0031.
+In Figure 5 the legend multiplies the gap by 1,000, so a color value of 3 represents an error of 0.003 in normalized temperature. The relative error on the grid, which compares the size of the prediction errors with the size of the exact temperatures on the same grid, was about 0.18%, and the largest error found was 0.0031.
 
 A grid checks many locations and times, but the error can still be larger between tested points. A safety guarantee needs an error bound that holds throughout the range where the controller will operate.
 
@@ -135,7 +135,16 @@ The highlighted row is the unsafe case: the equipment is too hot, no alarm is ra
 
 $$\hat{u} < 0.65 \;\Longrightarrow\; u \le \hat{u} + 0.05 < 0.70$$
 
-Every true hazard then triggers an alarm, and a fault always blocks permission. The SAT check therefore finds no allowed input that violates the safety rule under the assumed bound.
+Every true hazard then triggers an alarm, which gives the constraint $H \rightarrow A$. The SAT check is run on the formula $C \land \lnot S \land (H \rightarrow A)$. If $E$ is true, then $F$ and $A$ are false, and $\lnot S$ forces $H$ to be true. The constraint then forces $A$ to be true, which is a contradiction. The formula is unsatisfiable, so no allowed input violates the safety rule under the assumed bound.
+
+The bound of 0.05 is an assumption, not a proven property of the network. The largest error measured on the evaluation grid is 0.0031, so the assumed bound is about 16 times larger and therefore conservative. The grid does not cover every point between samples. For an error bound $\varepsilon$, the guarded cutoff is $0.70 - \varepsilon$. A larger bound makes the alarm sound earlier and blocks more safe operation.
+
+| Error bound $\varepsilon$ | Guarded cutoff |
+| :-: | :-: |
+| 0.0031 (measured grid maximum, not a guarantee) | 0.6969 |
+| 0.01 | 0.69 |
+| 0.05 (used in the poster) | 0.65 |
+| 0.10 | 0.60 |
 
 <div align="center">
 <img src="assets/safety-margin-plot.png" alt="Permitting operation with a bounded prediction error" width="620">
