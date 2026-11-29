@@ -20,7 +20,7 @@
 
 ## Course Context
 
-This repository holds the research poster by Adib Alqurashi et al. for **ICS 253: Discrete Structures** (Term 261) at King Fahd University of Petroleum and Minerals (KFUPM). The poster is titled *Mathematics Behind AI and Automated Reasoning: Physics-Informed Neural Networks and Formal Logic*. The instructor is Dr. Muhammad Adil Sadiq.
+This repository holds the research poster by Adib Alqurashi et al. for **ICS 253: Discrete Structures** (Term 261, Section 1) at King Fahd University of Petroleum and Minerals (KFUPM). The poster is titled *Mathematics Behind AI and Automated Reasoning: Physics-Informed Neural Networks and Formal Logic*. The instructor is Dr. Muhammad Adil Sadiq.
 
 ## Team
 
@@ -157,7 +157,7 @@ The heat equation helped the network learn how temperature changes over space an
 
 ## Building the Poster
 
-The poster is 48 by 36 inches in landscape orientation. Its source is in `poster/source/` and requires XeLaTeX with the TeX Gyre Termes and Latin Modern Math fonts, both included in TeX Live.
+The poster is 56 by 42 inches in landscape orientation. It follows the course rules: 26 to 32 pt body text, 36 to 48 pt section headings, and a 70 to 90 pt title. Its source is in `poster/source/` and requires XeLaTeX with the TeX Gyre Termes and Latin Modern Math fonts, both included in TeX Live.
 
 ```bash
 cd poster/source
