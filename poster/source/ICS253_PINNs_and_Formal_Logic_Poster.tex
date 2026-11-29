@@ -1,19 +1,22 @@
 % ICS 253 research poster: Physics-Informed Neural Networks and Formal Logic
-% Compile with XeLaTeX:  xelatex poster.tex
-\documentclass[14pt]{extarticle}
-\usepackage[paperwidth=48in,paperheight=36in,left=1in,right=1in,top=0.45in,bottom=0.45in]{geometry}
+% Size: 56 x 42 in, landscape. Compile with XeLaTeX:
+%   xelatex ICS253_PINNs_and_Formal_Logic_Poster.tex
+% Font sizes follow the course rules: title 70-90 pt, headings 36-48 pt,
+% body 26-32 pt, and no text smaller than 26 pt.
+\documentclass{article}
+\usepackage[paperwidth=56in,paperheight=42in,left=1in,right=1in,top=0.6in,bottom=0.6in]{geometry}
 \usepackage{fontspec}
 \usepackage{unicode-math}
 \setmainfont{TeX Gyre Termes}
 \setmathfont{Latin Modern Math}
 \usepackage{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
-\usepackage[most]{tcolorbox}
 \usepackage{graphicx}
 \usepackage{array}
 \usepackage{colortbl}
 \usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[most]{tcolorbox}
 \usepackage{microtype}
 
 \definecolor{kfupm}{RGB}{0,112,60}
@@ -22,419 +25,385 @@
 \definecolor{softred}{RGB}{243,213,208}
 \definecolor{ink}{RGB}{20,20,20}
 
-% Font sizes for a 48 x 36 inch poster.
+% Body text: 27 pt on 35 pt leading.
 \makeatletter
-\renewcommand\normalsize{\@setfontsize\normalsize{23}{30}}
+\renewcommand\normalsize{\@setfontsize\normalsize{27}{35}%
+  \abovedisplayskip=8pt plus 4pt \belowdisplayskip=8pt plus 4pt
+  \abovedisplayshortskip=4pt plus 2pt \belowdisplayshortskip=6pt plus 2pt}
 \makeatother
-\DeclareMathSizes{23}{23}{16.4}{11.5}
+\DeclareMathSizes{27}{27}{20}{16}
 \normalsize
-\abovedisplayskip=3pt plus 2pt \belowdisplayskip=3pt plus 2pt
-\abovedisplayshortskip=1pt \belowdisplayshortskip=2pt
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.42em}
+\setlength{\parskip}{0.5em}
 \pagestyle{empty}
 \color{ink}
 
-\newcommand{\figcap}[1]{{\fontsize{19.5}{23.5}\selectfont\bfseries #1}\par}
-\newcommand{\sectgap}{0.15em}
+% Fixed sizes used on the poster (all at least 26 pt).
+\newcommand{\capsize}{\fontsize{26}{32}\selectfont}
+\newcommand{\figcap}[1]{\par\vspace{0.25em}{\capsize\bfseries #1\par}}
 \newcommand{\sect}[1]{%
-  \vspace{\sectgap}{\centering\color{kfupm}\fontsize{36}{41}\selectfont\bfseries #1\par}%
-  \vspace{0.12em}{\color{kfupm}\hrule height 1.6pt}\vspace{0.4em}}
+  \vspace{0.7em}\vfill{\centering\color{kfupm}\fontsize{42}{48}\selectfont\bfseries #1\par}%
+  \vspace{0.15em}{\color{kfupm}\hrule height 2pt}\vspace{0.5em}}
+\newcommand{\firstsect}[1]{%
+  {\centering\color{kfupm}\fontsize{42}{48}\selectfont\bfseries #1\par}%
+  \vspace{0.15em}{\color{kfupm}\hrule height 2pt}\vspace{0.5em}}
 \newcommand{\lead}[1]{\textbf{#1}}
+\newcommand{\QED}{\mdblksquare}
 
 \tcbset{
-  colback=white, colframe=kfupm, boxrule=2.2pt, arc=0pt,
-  left=0.45in, right=0.45in, top=0.22in, bottom=0.2in,
-  boxsep=0pt, toptitle=0pt, bottomtitle=0pt, fonttitle=\bfseries
+  colback=white, colframe=kfupm, boxrule=2.5pt, arc=0pt,
+  left=0.4in, right=0.4in, top=0.3in, bottom=0.3in, boxsep=0pt
 }
+
+\newlength{\colW}\setlength{\colW}{13.1in}
+\newlength{\colgap}\setlength{\colgap}{0.5in}
+\newlength{\colH}\setlength{\colH}{28.6in}
+\newlength{\innerH}\setlength{\innerH}{\dimexpr\colH-0.6in-5pt\relax}
+\newlength{\stripH}\setlength{\stripH}{4.9in}
 
 \begin{document}
 \thispagestyle{empty}
 
 %================= HEADER =================
 \noindent
-\begin{minipage}[c][4.4in][c]{\textwidth}
-\begin{minipage}[c]{5.3in}
-  \includegraphics[height=3.95in]{assets/kfupm-emblem.png}
+\begin{minipage}[c][5.6in][c]{\textwidth}
+\begin{minipage}[c]{5.4in}
+  \includegraphics[height=4.9in]{assets/kfupm-emblem.png}
 \end{minipage}%
-\begin{minipage}[c]{\dimexpr\textwidth-5.3in-10.6in\relax}
+\begin{minipage}[c]{\dimexpr\textwidth-5.4in-11.4in\relax}
   \centering
-  {\color{kfupm}\fontsize{84}{92}\selectfont\bfseries\scshape
+  {\color{kfupm}\fontsize{84}{94}\selectfont\bfseries\scshape
    Mathematics Behind AI and Automated Reasoning\par}
-  {\color{kfupm}\fontsize{84}{92}\selectfont\bfseries\scshape
+  {\color{kfupm}\fontsize{84}{94}\selectfont\bfseries\scshape
    Physics-Informed Neural Networks and Formal Logic\par}
-  \vspace{0.35em}
-  {\fontsize{54}{62}\selectfont\bfseries Adib Alqurashi et al.\par}
-  \vspace{0.12em}
-  {\fontsize{36}{44}\selectfont Team members: Adib Alqurashi, Abdulrahman Alzuraiy, Fares Al Hazza \quad|\quad
-   Instructor: Dr. Muhammad Adil Sadiq\par}
-  {\fontsize{36}{44}\selectfont ICS 253 -- Discrete Structures (261) \quad|\quad
-   King Fahd University of Petroleum \& Minerals\par}
+  \vspace{0.3em}
+  {\fontsize{52}{60}\selectfont\bfseries Adib Alqurashi et al.\par}
+  \vspace{0.15em}
+  {\fontsize{36}{44}\selectfont Team members: Adib Alqurashi, Abdulrahman Alzuraiy, Fares Al Hazza
+   \quad|\quad Instructor: Dr. Muhammad Adil Sadiq\par}
+  {\fontsize{36}{44}\selectfont ICS 253 -- Discrete Structures \quad|\quad Section 1 \quad|\quad
+   Term 261 \quad|\quad King Fahd University of Petroleum \& Minerals\par}
 \end{minipage}%
-\begin{minipage}[c]{10.6in}
-  \hfill\includegraphics[width=10.2in]{assets/ics-logo.png}
+\begin{minipage}[c]{11.4in}
+  \hfill\includegraphics[width=11in]{assets/ics-logo.png}
 \end{minipage}
 \end{minipage}
 
-{\color{kfupm}\hrule height 3pt}
-\vspace{0.3in}
+\vspace{0.15in}
+{\color{kfupm}\hrule height 3.5pt}
+\vspace{0.4in}
 
-%================= THREE COLUMNS =================
-\newlength{\colA}\setlength{\colA}{14.6in}
-\newlength{\colB}\setlength{\colB}{14.8in}
-\newlength{\colC}\setlength{\colC}{15.7in}
-\newlength{\colgap}\setlength{\colgap}{0.45in}
-\newlength{\colH}\setlength{\colH}{26.3in}
+%================= FOUR COLUMNS =================
+\noindent
+%---------------- COLUMN 1: introduction and the logic ----------------
+\begin{minipage}[t]{\colW}
+\begin{tcolorbox}[width=\colW]\begin{minipage}[t][\innerH][t]{\linewidth}
+\firstsect{Introduction}
+A controller decides whether equipment may run. Its decision depends on a temperature that a
+model predicts, not on a direct measurement. If the rule behind the decision is wrong, hot
+equipment can run. Discrete mathematics answers this safety question: we write the rule in
+propositional logic and use Boolean satisfiability (SAT) to check whether any input breaks it.
+The same method is used to verify hardware and software before deployment [3].
 
-\noindent\begin{minipage}[t]{\colA}%
-%---------------- LEFT COLUMN ----------------
-\renewcommand{\sectgap}{0.3em}
-\begin{tcolorbox}[width=\colA, height=\colH]
-\sect{Abstract}
-Can a machine-learning model help decide when equipment is safe to run? First, a
-physics-informed neural network (PINN) learns how a rod cools using the heat equation
-and the known temperatures at the ends and at the start. We compare its predictions with
-an exact solution. Next, we use propositional logic to check a rule that blocks operation
-when the temperature is too high or the sensor reports a fault. A worked example shows how a
-small prediction error can make the rule fail, and how adding a margin can prevent it when the
-error is bounded.
+The temperature comes from a physics-informed neural network (PINN) trained on the heat
+equation [1, 2]. The PINN is the supporting part: it supplies the prediction and its error.
+The logic check is the core: it finds where the original rule fails and proves that a guarded
+rule is safe when the error is bounded.
 
-\vspace{0.3em}
+\vfill
 \begin{center}
 \begin{tikzpicture}[
-  node distance=0.6in,
-  box/.style={draw=black!70, fill=softblue, line width=1.2pt, minimum height=1.25in,
-              text width=4.5in, align=center, font=\fontsize{23.2}{27.5}\selectfont},
-  logic/.style={box, fill=softgreen},
-  arr/.style={-{Stealth[length=3.2mm,width=3mm]}, line width=1.6pt, black!75},
-  tag/.style={font=\fontsize{24.2}{29.2}\selectfont\bfseries, text=white, inner sep=5pt, align=center}
+  box/.style={draw=black!70, line width=1.3pt, minimum height=1.55in, text width=4.6in,
+              align=center, font=\fontsize{26}{31}\selectfont},
+  arr/.style={-{Stealth[length=4mm,width=3.6mm]}, line width=1.8pt, black!75},
+  tag/.style={font=\fontsize{27}{32}\selectfont\bfseries, text=white, inner sep=7pt,
+              minimum width=10.4in, align=center}
 ]
-  \node[box] (a) {Heat equation and\\ known temperatures};
-  \node[box, right=of a] (b) {PINN predicts\\ temperature $u_\theta(x,t)$};
-  \node[logic, below=0.45in of b] (c) {Alarm rule uses the\\ predicted temperature};
-  \node[logic, left=of c] (d) {SAT check: can the rule\\ miss a hazard?};
+  \node[box, fill=softblue] (a) {Heat equation and\\ known temperatures};
+  \node[box, fill=softblue, right=0.9in of a] (b) {PINN predicts the\\ temperature $\hat u$};
+  \node[box, fill=softgreen, below=0.6in of b] (c) {Alarm rule uses\\ the prediction $\hat u$};
+  \node[box, fill=softgreen, left=0.9in of c] (d) {SAT check: can the\\ rule miss a hazard?};
   \draw[arr] (a) -- (b);
   \draw[arr] (b) -- (c);
   \draw[arr] (c) -- (d);
-  \node[tag, fill=kfupm, above=0.1in of $(a.north)!0.5!(b.north)$, minimum width=9.6in] {Part 1: Prediction (PINN)};
-  \node[tag, fill=black!70, below=0.1in of $(c.south)!0.5!(d.south)$, minimum width=9.6in] {Part 2: Verification (logic and SAT)};
+  \node[tag, fill=black!65, above=0.12in of $(a.north)!0.5!(b.north)$] {Supporting part: prediction (PINN)};
+  \node[tag, fill=kfupm, below=0.12in of $(c.south)!0.5!(d.south)$] {Core part: verification (logic and SAT)};
 \end{tikzpicture}
-
-\figcap{Overview. One problem, two methods. The prediction error bound links them.}
+\figcap{Figure 1. One problem, two methods. The error bound of the prediction links them.}
 \end{center}
 
-\sect{Research Behind the Two Methods}
-Raissi, Perdikaris, and Karniadakis [1] train neural networks using differential equations.
-The equation helps guide training in parts of the domain where temperature values are unknown.
-Karniadakis et al. [2] explain how this idea connects physical laws with data.
+\sect{Mathematical Ideas: Propositional Logic}
+\lead{Propositions.} A proposition is a statement that is either true (1) or false (0). The
+connectives $\lnot$, $\land$, and $\lor$ mean NOT, AND, and OR.
 
-Biere et al. [3] use Boolean satisfiability (SAT) to check whether software or hardware can
-violate a stated rule. The system and the violation are written as one logic formula. If the
-formula can be true, the values that make it true show how the failure occurs. We use that idea
-to check one decision made by a temperature controller.
+\lead{Implication.} The implication $p \rightarrow q$ is false only when $p$ is true and $q$ is
+false. It is equivalent to $\lnot p \lor q$.
 
-\sect{PINN Model for the Heat Equation}
-Consider a rod of length one. Its two ends are held at zero on a normalized temperature
-scale. At the start, the center is hottest. Heat moves from the warmer middle toward the
-colder ends. The model is
-\[
-u_t = \alpha u_{xx}, \qquad \alpha = 0.15, \qquad
-u(0,t)=u(1,t)=0, \qquad u(x,0)=\sin(\pi x).
-\]
-Here $x$ is position and $t$ is time. The first line describes how heat spreads. The second
-line gives the endpoint temperatures and the starting temperature along the rod.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{22pt}
+{\fontsize{27}{33}\selectfont
+\begin{tabular}{|c|c|c|}
+\hline
+\rowcolor{softblue} $p$ & $q$ & $p \rightarrow q$ \\ \hline
+1 & 1 & 1 \\ \hline
+\rowcolor{softred} 1 & 0 & 0 \\ \hline
+0 & 1 & 1 \\ \hline
+0 & 0 & 1 \\ \hline
+\end{tabular}\par}
+\figcap{Table 1. The implication is false in one row only.}
+\end{center}
 
 \vfill
+\lead{Satisfiability.} A formula is satisfiable if some assignment of truth values makes it
+true. A SAT solver searches for such an assignment.
+
+\lead{Checking a rule.} Let $C$ describe the controller and $S$ the safety property. $C$
+guarantees $S$ exactly when $C \rightarrow S$ is always true. Since
+$\lnot(C \rightarrow S) \equiv C \land \lnot S$,
+\[
+C \text{ guarantees } S \iff C \land \lnot S \text{ is unsatisfiable.}
+\]
+An assignment that satisfies $C \land \lnot S$ is a counterexample: it shows exactly how the
+failure occurs [3].
+
+\sect{Background}
+Biere et al. [3] use SAT to check whether a system can violate a stated rule. Raissi,
+Perdikaris, and Karniadakis [1] train neural networks with differential equations, and
+Karniadakis et al. [2] explain how this connects physical laws with data.
+\end{minipage}\end{tcolorbox}
+\end{minipage}%
+\hspace{\colgap}%
+%---------------- COLUMN 2: verifying the interlock ----------------
+\begin{minipage}[t]{\colW}
+\begin{tcolorbox}[width=\colW]\begin{minipage}[t][\innerH][t]{\linewidth}
+\firstsect{Verifying a Thermal Safety Interlock}
+\lead{The variables.} $R$: a run is requested. $F$: the sensor reports a fault. $H$: the true
+temperature is at least 0.70. $A$: the alarm is on. $E$: operation is permitted.
+
+\lead{The controller and the safety rule.} The controller permits operation only when a run is
+requested and there is neither a fault nor an alarm. The safety rule says that a hazard or a
+fault must block operation.
+\[
+C:\ E = R \land \lnot F \land \lnot A, \qquad S:\ (H \lor F) \rightarrow \lnot E.
+\]
+
 \begin{center}
 \begin{tikzpicture}[
-  nd/.style={draw=black!70, fill=softblue, line width=1.1pt, minimum width=2.75in,
-             minimum height=1.1in, align=center, font=\fontsize{18.9}{22.4}\selectfont},
-  arr/.style={-{Stealth[length=2.8mm,width=2.6mm]}, line width=1.4pt, black!75}
+  bx/.style={draw=black!70, fill=softblue, line width=1.3pt, minimum width=2.9in,
+             minimum height=1.45in, align=center, font=\fontsize{26}{31}\selectfont},
+  arr/.style={-{Stealth[length=3.6mm,width=3.2mm]}, line width=1.6pt, black!75}
 ]
-  \node[nd] (co) at (0,0) {\textbf{Coordinates}\\ $(x,t)$};
-  \node[nd] (nn) at (3.35in,0.78in) {\textbf{Neural network}\\ $u_\theta(x,t)$};
-  \node[nd] (cd) at (3.35in,-0.78in) {\textbf{Conditions}\\ $g_i,\ g_b$};
-  \node[nd] (dv) at (6.7in,0.78in) {\textbf{Derivatives}\\ $u_t,\ u_{xx}$};
-  \node[nd] (mm) at (6.7in,-0.78in) {\textbf{Mismatch}\\ $L_i,\ L_b$};
-  \node[nd] (wl) at (10.05in,0) {\textbf{Weighted loss}\\ $\mathcal{L}(\theta)$};
-  \draw[arr] (co) -- (nn); \draw[arr] (co) -- (cd);
-  \draw[arr] (nn) -- (dv); \draw[arr] (cd) -- (mm);
-  \draw[arr] (dv) -- (wl); \draw[arr] (mm) -- (wl);
+  \node[bx] (i) {\textbf{Inputs}\\ $R,\ F,\ A$};
+  \node[bx, right=0.7in of i] (c) {\textbf{Interlock}\\ $C$};
+  \node[bx, fill=softgreen, right=0.7in of c] (e) {\textbf{Permission}\\ $E$};
+  \draw[arr] (i) -- (c); \draw[arr] (c) -- (e);
 \end{tikzpicture}
-
-\figcap{Figure 1. Training the physics-informed network}
+\figcap{Figure 2. Boolean interlock for a model-based temperature alarm.}
 \end{center}
-\vfill
 
-Figure 1 shows the two checks used during training. The upper branch checks how closely the
-prediction follows the heat equation at points inside the rod. The lower branch checks the
-predicted temperatures at the ends and at the start, where the values are known. Both checks
-contribute to one training score.
+\lead{Finding a failure.} The original alarm turns on at a predicted temperature of 0.70. If
+the prediction is 0.68 and the true temperature is 0.72, then $H = 1$ and $A = 0$. With
+$R = 1$ and $F = 0$, the controller gives $E = 1$, so $C \land \lnot S$ is satisfied:
+hot equipment runs.
 
-The trained network takes a position and a time and returns a temperature. A controller can
-then use that predicted temperature, for example at the rod's midpoint, to decide whether to
-raise an alarm.
+\begin{center}
+{\capsize\bfseries A run is requested ($R=1$) and there is no fault ($F=0$)\par}
+\vspace{0.3em}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{16pt}
+{\fontsize{27}{33}\selectfont
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{softblue} $H$ & $A$ & $E$ & Violates $S$ \\
+\hline
+0 & 0 & 1 & 0 \\ \hline
+0 & 1 & 0 & 0 \\ \hline
+\rowcolor{softred} \textbf{1} & \textbf{0} & \textbf{1} & \textbf{1} \\ \hline
+1 & 1 & 0 & 0 \\ \hline
+\end{tabular}\par}
+\figcap{Figure 3. Truth table. The highlighted row is the counterexample.}
+\end{center}
 
-\sect{Parameters and Mathematical Ideas}
-\lead{What the parameters mean.} The value $\alpha=0.15$ sets the rate at which the rod
-cools. The network has 18 hidden units. Its adjustable weights determine how the position and
-time inputs affect the temperature prediction.
+\begin{center}
+\includegraphics{figures/safety-margin-plot.pdf}
+\figcap{Figure 4. The counterexample (red point) and the guarded cutoff at 0.65.}
+\end{center}
 
-\lead{Exact solution.} The sine gives the temperature profile along the rod. The exponential
-makes the whole profile shrink as time passes.
+\lead{Adding a margin.} Suppose the prediction is off by at most 0.05, and the alarm turns on
+at a predicted 0.65. Then
+\[
+\hat u < 0.65 \;\Longrightarrow\; u \le \hat u + 0.05 < 0.70,
+\]
+so every true hazard triggers the alarm. This adds the constraint $H \rightarrow A$.
+
+\lead{Proof that the guarded rule is safe.} Suppose $C \land \lnot S \land (H \rightarrow A)$
+is true. Since $\lnot S \equiv (H \lor F) \land E$, $E$ is true, so $F$ and $A$ are false by
+$C$. Then $H$ must be true, and $H \rightarrow A$ forces $A$ to be true, a contradiction. The
+formula is unsatisfiable, so the guarded controller satisfies $S$. \hfill$\QED$
+\end{minipage}\end{tcolorbox}
+\end{minipage}%
+\hspace{\colgap}%
+%---------------- COLUMN 3: the PINN model ----------------
+\begin{minipage}[t]{\colW}
+\begin{tcolorbox}[width=\colW]\begin{minipage}[t][\innerH][t]{\linewidth}
+\firstsect{Where the Prediction Comes From}
+\lead{The heat equation.} A rod of length one has both ends held at zero on a normalized
+temperature scale. At the start, the center is hottest, and heat moves toward the colder ends:
+\[
+u_t = \alpha u_{xx}, \quad \alpha = 0.15, \qquad
+u(0,t)=u(1,t)=0, \quad u(x,0)=\sin(\pi x).
+\]
+Here $x$ is position, $t$ is time, and $\alpha$ sets the cooling rate.
+
+\lead{Exact solution.} The sine gives the profile along the rod, and the exponential makes it
+shrink over time:
 \[
 u(x,t)=\sin(\pi x)\,e^{-\alpha\pi^{2}t}.
 \]
-Setting $t=0$ gives the starting curve. At $x=0$ and $x=1$, the sine is zero, so the ends
-stay cold. Taking derivatives gives $u_t=-\alpha\pi^2u$ and $u_{xx}=-\pi^2u$, so the formula
-also satisfies $u_t=\alpha u_{xx}$. At the midpoint, the temperature falls from 1 at the start
-to about 0.23 at $t=1$.
+Taking derivatives gives $u_t=-\alpha\pi^2u$ and $u_{xx}=-\pi^2u$, so $u_t=\alpha u_{xx}$
+holds. At $x=0$ and $x=1$ the sine is zero, so the ends stay cold. At the midpoint, the
+temperature falls from 1 to about 0.23 at $t=1$.
 
-\lead{Training points.} The model uses 484 points inside the domain to check the equation, 49
-points at the starting time, and 98 points along the two ends. The interior samples give the
-network positions and times at which to check the physics. Exact temperatures there are
-reserved for comparison after training.
-\end{tcolorbox}\end{minipage}%
-\hspace{\colgap}%
-%---------------- MIDDLE COLUMN ----------------
-\renewcommand{\sectgap}{0.15em}
-\begin{minipage}[t]{\colB}%
-\begin{tcolorbox}[width=\colB, height=\colH]
-\sect{Explaining the Equations}
-\lead{Predict a temperature.} The network takes $(x,t)$ and returns $u_\theta(x,t)$. Here
-$\theta$ stands for all the weights adjusted during training. A smooth activation function
-lets us take the derivatives required by the heat equation.
-
-\lead{Check the physics.} For each interior training point, subtract the right side of the
-heat equation from the left side. This difference is called the residual.
+\lead{Check the physics.} The network takes $(x,t)$ and returns $u_\theta(x,t)$, where
+$\theta$ is the set of trained weights. At each interior point, the residual measures how far
+the prediction is from satisfying the equation:
 \[
 r_\theta(x,t)=\frac{\partial u_\theta}{\partial t}-\alpha\frac{\partial^{2}u_\theta}{\partial x^{2}}.
 \]
-A residual close to zero means the prediction follows the heat equation closely at that point.
-Squaring the residual makes errors of either sign count toward the penalty. For example,
-residuals of 0.1 and $-0.1$ both contribute 0.01 before averaging.
 
-\lead{Check the known temperatures.} At the start, the target is $\sin(\pi x)$. At the two
-ends, the target is zero. The network measures its average squared error against each set of
-targets.
-
-\lead{Combine the three checks.} Let $L_r$ be the average squared residual, $L_i$ the average
-starting-temperature error squared, and $L_b$ the average endpoint error squared. The optimizer
-works to lower their weighted sum.
+\lead{Combine the checks.} Let $L_r$ be the average squared residual, $L_i$ the average
+squared error at the start, and $L_b$ the average squared error at the two ends. Training
+lowers the weighted sum
 \[
 \mathcal{L}(\theta)=L_r+10L_i+10L_b.
 \]
-The two factors of 10 give the known starting and endpoint values more weight. After training,
-a separate grid compares the predicted temperatures with the exact formula in the left column.
+The factors of 10 give the known temperatures more weight.
+\vfill
 
-\sect{Heat Equation Benchmark}
-\begin{minipage}[t]{0.495\linewidth}
-\centering{\fontsize{18.9}{22.4}\selectfont\bfseries Figure 2. Exact and predicted\\ temperatures at four times\par}
-\vspace{0.1em}
-\includegraphics[width=\linewidth]{assets/exact-vs-pinn.png}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.495\linewidth}
-\centering{\fontsize{18.9}{22.4}\selectfont\bfseries Figure 3. Training loss over\\ 1,600 updates\par}
-\vspace{0.1em}
-\includegraphics[width=\linewidth]{assets/training-loss.png}
-\end{minipage}
+\begin{center}
+\begin{tikzpicture}[
+  nd/.style={draw=black!70, fill=softblue, line width=1.2pt, minimum width=2.75in,
+             minimum height=1.35in, align=center, font=\fontsize{26}{31}\selectfont},
+  arr/.style={-{Stealth[length=3.4mm,width=3mm]}, line width=1.5pt, black!75}
+]
+  \node[nd] (nn) at (0,0.95in) {\textbf{Network}\\ $u_\theta(x,t)$};
+  \node[nd] (cd) at (0,-0.95in) {\textbf{Conditions}\\ $u(x,0),\ u(0,t)$};
+  \node[nd] (dv) at (3.55in,0.95in) {\textbf{Residual}\\ $r_\theta$, $L_r$};
+  \node[nd] (mm) at (3.55in,-0.95in) {\textbf{Mismatch}\\ $L_i,\ L_b$};
+  \node[nd, fill=softgreen] (wl) at (7.6in,0) {\textbf{Weighted loss}\\ $\mathcal{L}(\theta)$};
+  \draw[arr] (nn) -- (dv); \draw[arr] (cd) -- (mm);
+  \draw[arr] (dv) -- (wl); \draw[arr] (mm) -- (wl);
+\end{tikzpicture}
+\figcap{Figure 5. The two checks that train the network.}
+\end{center}
 
-\vspace{0.2em}
-\begin{minipage}[t]{0.495\linewidth}\small\fontsize{20.6}{25.8}\selectfont
-The solid curves show the exact temperature. The circles show the PINN prediction at selected
-positions. The middle stays hottest as the rod cools. The two sets of results are close enough
-to overlap here. Figure 5 shows their differences on a separate color scale.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.495\linewidth}\small\fontsize{20.6}{25.8}\selectfont
-The training score falls from about 6 to 0.00011 over 1,600 updates. The vertical axis uses
-powers of ten to show both large and small values. This score tells us how well the model
-meets its training checks. Figure 2 gives a separate accuracy check by comparing the
-temperatures directly.
-\end{minipage}
+\lead{Training setup.} The network has 18 hidden units. It uses 484 interior points, 49 points
+at the start, and 98 points along the two ends (631 in total), and it is trained with L-BFGS
+for 1,600 iterations.
+\vfill
+\begin{center}
+\includegraphics[width=0.9\linewidth]{assets/exact-vs-pinn.png}
+\figcap{Figure 6. Exact temperatures (lines) and PINN predictions (circles) at four times.
+They overlap at every time.}
+\end{center}
+\end{minipage}\end{tcolorbox}
+\end{minipage}%
+\hspace{\colgap}%
+%---------------- COLUMN 4: the PINN results ----------------
+\begin{minipage}[t]{\colW}
+\begin{tcolorbox}[width=\colW]\begin{minipage}[t][\innerH][t]{\linewidth}
+\firstsect{PINN Results}
+\begin{center}
+\includegraphics[width=0.95\linewidth]{assets/training-loss.png}
+\figcap{Figure 7. Training loss over 1,600 iterations. It falls from about 6 to 0.00011.}
+\end{center}
+\vfill
 
-\sect{Our Model and Numerical Results}
-\begin{minipage}[t]{0.37\linewidth}
-{\fontsize{18.9}{22.4}\selectfont\bfseries Figure 4. How the rod cools over time\par}
-\vspace{0.1em}
+\vspace{0.6em}
+\begin{minipage}[t]{0.49\linewidth}
+\centering
 \includegraphics[width=\linewidth]{assets/rod-cooling-heatmap.png}
+\figcap{Figure 8. How the rod cools over time.}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.60\linewidth}\fontsize{20.6}{25.8}\selectfont
-\lead{How we tested the model.} The PINN was trained on the heat equation and the known
-temperatures at the start and the ends. It used the same 631 training points throughout. After
-training, we compared the prediction with the exact formula on a grid of 22,801 points.
-
-\lead{How to read Figure 4.} Each point gives a position and a time. Yellow shows warmer
-temperatures, and the darkest colors show colder ones. Reading up the middle follows the
-hottest point as it cools. Reading across the bottom shows the initial sine shape.
-
-\lead{Overall accuracy.} The relative error on the grid was about 0.18\%. This compares the
-size of the prediction errors with the size of all the exact temperatures on the same grid.
-\end{minipage}
-
-\vspace{0.3em}
-\begin{minipage}[t]{0.37\linewidth}
-{\fontsize{18.9}{22.4}\selectfont\bfseries Figure 5. Where predictions differ\\ from the exact answer\par}
-\vspace{0.1em}
+\begin{minipage}[t]{0.49\linewidth}
+\centering
 \includegraphics[width=\linewidth]{assets/error-map.png}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.60\linewidth}\fontsize{20.6}{25.8}\selectfont
-\lead{How to read Figure 5.} Each color shows the gap between the prediction and the exact
-temperature. The legend multiplies this gap by 1,000. A color value of 3 therefore represents
-an error of 0.003 in normalized temperature. The largest error we found on the grid was 0.0031.
-
-\lead{Why the grid matters.} A grid checks many locations and times. The error can still be
-larger between tested points. A safety guarantee needs an error bound that holds throughout
-the range where the controller will operate.
+\figcap{Figure 9. Prediction error, multiplied by 1,000.}
 \end{minipage}
 
 \vfill
-\begin{tcolorbox}[colback=softgreen, colframe=kfupm, boxrule=2pt, left=0.25in, right=0.25in, top=0.12in, bottom=0.12in]
-\lead{How the two topics connect.} The PINN gives the controller a temperature estimate and
-the size of its error. The logic check uses that error limit as the margin of the alarm. The
-example in the right column shows how that margin works.
-\end{tcolorbox}
-\end{tcolorbox}\end{minipage}%
-\hspace{\colgap}%
-%---------------- RIGHT COLUMN ----------------
-\begin{minipage}[t]{\colC}%
-\begin{tcolorbox}[width=\colC, height=\colH]
-\sect{Verifying a Thermal Safety Interlock}
-\lead{Logic and satisfiability.} A proposition is a statement that is either true or false.
-Here $\lnot$, $\land$, and $\lor$ mean NOT, AND, and OR. Let $C$ be the controller rule and $S$
-the safety rule. To test whether $C$ guarantees $S$, use the formula below.
-\[
-C\land\lnot S.
-\]
-If SAT finds a way to make this formula true, the controller can violate the rule. If no such
-assignment exists, the rule holds for all inputs allowed by the model.
+\lead{Accuracy.} On an evaluation grid of 22,801 points, the relative error is about 0.18\%,
+and the largest error is 0.0031.
 
-\lead{Write the safety rule.} Let $R$ be a run request, $F$ a sensor fault, $H$ a true
-temperature of at least 0.70, $A$ an alarm, and $E$ permission to run. The controller grants
-permission only when a run is requested and there is neither a fault nor an alarm.
-\[
-E=R\land\lnot F\land\lnot A, \qquad S:\ (H\lor F)\rightarrow\lnot E.
-\]
-
-\begin{center}
-\includegraphics[width=0.68\linewidth]{figures/safety-margin-plot.pdf}
-\end{center}
-
-\lead{Find a failure.} The original alarm turns on at a predicted temperature of 0.70. If the
-prediction is 0.68 and the true temperature is 0.72, the alarm stays off although the equipment
-is too hot. With a run request and no sensor fault, operation is allowed. The red point on the
-graph shows this case. The highlighted truth-table row shows the same failure in Boolean form.
-
-\lead{Add a margin.} Suppose the prediction can be off by at most 0.05. Turn the alarm on at a
-predicted temperature of 0.65. Below 0.65, even adding the full 0.05 leaves the true
-temperature below 0.70.
-\[
-\hat u<0.65 \quad\Longrightarrow\quad u\le\hat u+0.05<0.70.
-\]
-Now every true hazard triggers an alarm, which gives the constraint $H\rightarrow A$. The SAT
-check is run on $C\land\lnot S\land(H\rightarrow A)$. If $E$ is true, then $F$ and $A$ are
-false, and $\lnot S$ forces $H$ to be true. The constraint then forces $A$ to be true, a
-contradiction. The formula is unsatisfiable, so no allowed input violates the safety rule under
-the assumed bound.
-
-\lead{The bound is an assumption.} The value 0.05 is not a proven property of the network. The
-largest error measured on the grid is 0.0031, so the assumed bound is about 16 times larger and
-therefore conservative. The grid does not cover every point between samples. For an error bound
-$\varepsilon$, the guarded cutoff is $0.70-\varepsilon$.
+\lead{The error bound is an assumption.} The verification uses a bound of 0.05, about 16 times
+the largest measured error. A grid does not cover every point between samples, so the bound
+must hold across the full operating range. For a bound $\varepsilon$, the guarded cutoff is
+$0.70-\varepsilon$.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.25}
-\fontsize{20.6}{24.9}\selectfont
-\begin{tabular}{@{}cc@{}}
+{\fontsize{27}{33}\selectfont
+\begin{tabular}{@{}lc@{}}
 \toprule
 Error bound $\varepsilon$ & Guarded cutoff \\
 \midrule
-0.0031 (measured grid maximum) & 0.6969 \\
-0.01 & 0.69 \\
-\textbf{0.05 (used here)} & \textbf{0.65} \\
+0.0031 (largest measured) & 0.6969 \\
+0.05 (used in the proof) & 0.65 \\
 0.10 & 0.60 \\
 \bottomrule
-\end{tabular}
+\end{tabular}\par}
 \end{center}
 
 \vfill
-\begin{minipage}[t]{0.49\linewidth}
-\centering
-\begin{tikzpicture}[
-  bx/.style={draw=black!70, fill=softblue, line width=1.1pt, minimum width=1.95in,
-             minimum height=1.45in, align=center, font=\fontsize{20.9}{25.1}\selectfont},
-  arr/.style={-{Stealth[length=2.6mm,width=2.4mm]}, line width=1.3pt, black!75}
-]
-  \node[bx] (i) {\textbf{Inputs}\\ $R,F,A$};
-  \node[bx, right=0.4in of i] (c) {\textbf{Interlock}\\ $C$};
-  \node[bx, fill=softgreen, right=0.4in of c] (e) {\textbf{Enable}\\ $E$};
-  \draw[arr] (i) -- (c); \draw[arr] (c) -- (e);
-  \node[below=0.22in of c, font=\fontsize{23}{27.2}\selectfont] {$E=R\land\lnot F\land\lnot A$};
-\end{tikzpicture}\par
-\vspace{0.5em}
-{\fontsize{19.9}{24}\selectfont\bfseries Figure 6. Boolean interlock for a model-based temperature alarm.\par}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.49\linewidth}
-\centering
-{\fontsize{19.9}{24}\selectfont\bfseries For a requested run with no fault\par}
-\vspace{0.3em}
-\renewcommand{\arraystretch}{1.25}
-\setlength{\tabcolsep}{10pt}
-{\fontsize{23}{27.2}\selectfont
-\begin{tabular}{|c|c|c|c|}
-\hline
-\rowcolor{softblue} $H$ & $A$ & $E$ & Violation \\
-\hline
-0 & 0 & 1 & 0 \\
-\hline
-0 & 1 & 0 & 0 \\
-\hline
-\rowcolor{softred} \textbf{1} & \textbf{0} & \textbf{1} & \textbf{1} \\
-\hline
-1 & 1 & 0 & 0 \\
-\hline
-\end{tabular}\par}
-\vspace{0.5em}
-{\fontsize{19.9}{24}\selectfont\bfseries Figure 7. A run is requested and there is no fault. The highlighted row is unsafe.\par}
+\begin{tcolorbox}[colback=softgreen, colframe=kfupm, boxrule=2.5pt, left=0.3in, right=0.3in,
+                  top=0.2in, bottom=0.2in]
+\lead{How the two parts connect.} The PINN supplies the temperature and the size of its error.
+The logic check turns that error into the alarm margin and proves the rule safe.
+\end{tcolorbox}
+\end{minipage}\end{tcolorbox}
 \end{minipage}
-\end{tcolorbox}\end{minipage}
 
-\vspace{0.15in}
+\vspace{0.4in}
 %================= BOTTOM STRIP =================
-\noindent\begin{minipage}[t]{0.485\textwidth}
-\begin{tcolorbox}[width=\linewidth, height=3.5in]
-\sect{Discussion and Conclusion}
-The heat equation helped the network learn how temperature changes over space and time. The
-exact solution let us measure the accuracy. The logic check then found a case where a small
-prediction error could let hot equipment run.
-
-The guarded alarm works because its cutoff accounts for the largest allowed prediction error.
-A future implementation would check that error bound across the full operating range and would
-test how the controller handles delayed readings and restarts [3].
-\end{tcolorbox}\end{minipage}\hfill
-\begin{minipage}[t]{0.49\textwidth}
-\begin{tcolorbox}[width=\linewidth, height=3.5in]
-\sect{References}
-\fontsize{17.2}{20.6}\selectfont
-\setlength{\parskip}{0.18em}
-[1] M. Raissi, P. Perdikaris, and G. E. Karniadakis (2019). Physics-informed neural networks: A
-deep learning framework for solving forward and inverse problems involving nonlinear partial
-differential equations. \textit{Journal of Computational Physics}, 378, 686--707.
-doi:10.1016/j.jcp.2018.10.045.
+\noindent
+\begin{minipage}[t]{17.6in}
+\begin{tcolorbox}[width=\linewidth, height=\stripH]
+\firstsect{Conclusion}
+The logic check found a case where a small prediction error lets hot equipment run, and it
+proved that a guarded alarm removes that case when the error is bounded. The PINN gave an
+accurate prediction and the measured error. Future work would prove the error bound over the
+full operating range and test delayed readings and restarts [3].
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.5in}%
+\begin{minipage}[t]{17.6in}
+\begin{tcolorbox}[width=\linewidth, height=\stripH]
+\firstsect{References}
+\setlength{\parskip}{0.25em}
+[1] M. Raissi, P. Perdikaris, and G. E. Karniadakis (2019). Physics-informed neural networks.
+\textit{Journal of Computational Physics}, 378, 686--707. doi:10.1016/j.jcp.2018.10.045.
 
 [2] G. E. Karniadakis et al. (2021). Physics-informed machine learning. \textit{Nature Reviews
 Physics}, 3, 422--440. doi:10.1038/s42254-021-00314-5.
 
-[3] A. Biere, A. Cimatti, E. M. Clarke, and Y. Zhu (1999). Symbolic Model Checking without BDDs.
-\textit{TACAS}, 193--207. doi:10.1007/3-540-49059-0\_14.
-
-\textbf{Branding.} KFUPM emblem from the ICS 253 template. ICS department logo supplied for
-this poster.
-
+[3] A. Biere, A. Cimatti, E. M. Clarke, and Y. Zhu (1999). Symbolic Model Checking without
+BDDs. \textit{TACAS}, 193--207. doi:10.1007/3-540-49059-0\_14.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.5in}%
+\begin{minipage}[t]{17.8in}
+\begin{tcolorbox}[width=\linewidth, height=\stripH]
+\firstsect{AI Use and Credits}
 \textbf{AI use.} We developed the poster's main argument, mathematical reasoning, and
 conclusions. LLMs helped us brainstorm, organize drafts, refine wording, and prepare the figures
 and layout. We verified the AI-assisted material against the cited sources, the exact
-heat-equation solution, and the Boolean truth table where applicable. We take responsibility for
-the final poster and can explain the reasoning and results.
-\end{tcolorbox}\end{minipage}
+heat-equation solution, and the Boolean truth table where applicable. We take responsibility
+for the final poster and can explain the reasoning and results.
+
+\textbf{Credits.} All figures were created by the authors. KFUPM emblem from the ICS 253
+template. ICS department logo supplied for this poster.
+\end{tcolorbox}
+\end{minipage}
 
 \end{document}
