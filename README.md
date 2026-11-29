@@ -162,8 +162,11 @@ pinn-heat-equation-formal-logic/
 ├── poster/
 │   └── ICS253_PINNs_and_Formal_Logic_Poster.pdf
 ├── assets/                 Figures used in this README
+├── LICENSE
 └── README.md
 ```
+
+This repository contains the poster and its figures. The training code and the poster source files are not included.
 
 ## References
 
